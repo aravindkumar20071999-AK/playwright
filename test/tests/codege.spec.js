@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://automationexercise.com/login#google_vignette');
+  await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').click();
+  await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').fill('aravindkumar20071999@gmail.com');
+  await page.locator('form').filter({ hasText: 'Login' }).getByPlaceholder('Email Address').press('Tab');
+  await page.getByRole('textbox', { name: 'Password' }).fill('Aravind@123');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await page.getByRole('link', { name: ' Products' }).click();
+  await page.getByRole('link', { name: '(3) Allen Solly Junior' }).click();
+  await page.getByRole('link', { name: ' View Product' }).nth(1).click();
+  await page.locator('#quantity').click();
+  await page.locator('#quantity').fill('3');
+  await page.getByRole('button', { name: ' Add to cart' }).click();
+  await page.getByRole('button', { name: 'Continue Shopping' }).click();
+  await page.getByRole('link', { name: ' Cart' }).click();
+  await page.getByText('Proceed To Checkout').click();
+  await page.getByRole('link', { name: 'Place Order' }).click();
+  await page.locator('input[name="name_on_card"]').click();
+  await page.locator('input[name="name_on_card"]').fill('Aravind');
+  await page.locator('input[name="name_on_card"]').press('Tab');
+  await page.locator('input[name="card_number"]').fill('8923456790876431');
+  await page.getByRole('textbox', { name: 'ex.' }).click();
+  await page.getByRole('textbox', { name: 'ex.' }).fill('511');
+  await page.getByRole('textbox', { name: 'ex.' }).press('Tab');
+  await page.getByRole('textbox', { name: 'MM' }).fill('11');
+  await page.getByRole('textbox', { name: 'MM' }).press('Tab');
+  await page.getByRole('textbox', { name: 'YYYY' }).fill('2031');
+  await page.getByRole('button', { name: 'Pay and Confirm Order' }).click();
+  await page.screenshot('addtocart.png');
+  await page.getByRole('link', { name: 'Continue' }).click();
+  await page.getByRole('link', { name: ' Logout' }).click();
+});
